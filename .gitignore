@@ -1,0 +1,20 @@
+# shared with .npmignore
+# different than .npmignore
+node_modules
+package-lock.json
+yarn.lock
+/登录器/
+**/user-data/
+**/auth-cache/
+**/chat-logs/
+**/settings.json
+**/death-logs.json
+.env
+.env.*
+versions/
+server_jars/
+test/server_*
+.vscode
+.DS_Store
+launcher_accounts.json
+data

@@ -1,0 +1,11 @@
+# shared with .gitignore
+# different than .gitignore
+test
+登录器/
+**/user-data/
+**/auth-cache/
+**/chat-logs/
+**/settings.json
+**/death-logs.json
+.env
+.env.*

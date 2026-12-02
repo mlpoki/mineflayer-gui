@@ -1,0 +1,99 @@
+{
+  "name": "mineflayer-gui-control-panel",
+  "version": "0.1.1",
+  "private": true,
+  "author": "mlpoki",
+  "description": "Google-style Electron GUI for controlling a mineflayer bot with OpenAI-compatible chat.",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "clean": "node -e \"const fs=require('fs'); for (const dir of ['dist','release']) fs.rmSync(dir,{recursive:true,force:true});\"",
+    "dev": "npm run build:main && npm run build:preload && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 concurrently -k \"vite --host 127.0.0.1\" \"wait-on tcp:5173 && electron .\"",
+    "start": "npm run build && electron .",
+    "build": "npm run typecheck && npm run build:main && npm run build:preload && vite build",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:preload": "tsc -p tsconfig.preload.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.main.json && tsc --noEmit -p tsconfig.preload.json",
+    "test": "vitest run",
+    "pack:win": "npm run clean && npm run build && electron-builder --win dir",
+    "dist:win": "npm run clean && npm run build && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.mlpoki.mineflayer-gui-control-panel",
+    "productName": "Mineflayer GUI 控制面板",
+    "directories": {
+      "output": "release"
+    },
+    "npmRebuild": false,
+    "buildDependenciesFromSource": false,
+    "files": [
+      "dist/**/*",
+      "assets/icon.ico",
+      "assets/icon.png",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/**/.git{,/**/*}",
+      "!node_modules/**/.github{,/**/*}",
+      "!node_modules/**/test{,/**/*}",
+      "!node_modules/**/tests{,/**/*}",
+      "!node_modules/**/example{,/**/*}",
+      "!node_modules/**/examples{,/**/*}",
+      "!node_modules/**/docs{,/**/*}",
+      "!node_modules/**/coverage{,/**/*}",
+      "!node_modules/**/.cache{,/**/*}",
+      "!node_modules/**/.vite{,/**/*}",
+      "!node_modules/mineflayer/登录器{,/**/*}",
+      "!node_modules/**/user-data{,/**/*}",
+      "!node_modules/**/auth-cache{,/**/*}",
+      "!node_modules/**/chat-logs{,/**/*}",
+      "!node_modules/**/{settings.json,death-logs.json,launcher_accounts.json,.env,.env.*}",
+      "!node_modules/**/*.map",
+      "!node_modules/canvas/build/*.sln",
+      "!node_modules/canvas/build/*.vcxproj",
+      "!node_modules/canvas/build/*.filters",
+      "!node_modules/canvas/build/config.gypi",
+      "!node_modules/canvas/build/Release/build{,/**/*}",
+      "!node_modules/mineflayer/node_modules/**/test{,/**/*}",
+      "!node_modules/mineflayer/node_modules/**/tests{,/**/*}",
+      "!node_modules/mineflayer/node_modules/**/example{,/**/*}",
+      "!node_modules/mineflayer/node_modules/**/examples{,/**/*}",
+      "!node_modules/mineflayer/node_modules/**/docs{,/**/*}"
+    ],
+    "asarUnpack": [
+      "assets/icon.ico",
+      "node_modules/canvas/**/*",
+      "node_modules/prismarine-viewer/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "canvas": "^3.1.0",
+    "lucide-react": "^0.468.0",
+    "mineflayer": "file:../..",
+    "prismarine-viewer": "^1.33.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "@types/node": "^25.2.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "45.2.3",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5",
+    "wait-on": "^8.0.1"
+  }
+}
