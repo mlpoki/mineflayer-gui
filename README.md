@@ -6,11 +6,17 @@
 
 ## 下载与使用
 
-1. 在 [GitHub Releases](../../releases) 获取 Windows x64 便携包。解压并保留整个 `win-unpacked` 文件夹，然后运行 `Mineflayer GUI 控制面板.exe`。便携包无需另外安装 Node.js。
+1. 在 [GitHub Releases](../../releases) 获取 Windows x64 便携包。将 ZIP 完整解压到独立文件夹，运行其中的 `Mineflayer GUI 控制面板.exe`。从 `v0.1.2` 起，exe 位于解压目录根部。请保留 exe 同目录的文件和文件夹，无需另外安装 Node.js。
 2. 在主页输入服务器地址和 Bot 用户名。默认用户名为 `Bot`。
 3. 从左侧底部进入「设置」，选择离线或 Microsoft 认证，以及「自动检测」或内核支持的 Minecraft 版本，再回到主页点击「启动 Bot」。Microsoft 登录链接和验证码会显示在日志区。
 
 便携包将设置、脚本、背景图片、Microsoft 登录缓存和死亡记录存放在 exe 同目录的 `user-data` 中。备份或迁移前请关闭程序，并妥善保管该目录。
+
+## 版本与服务器兼容性
+
+- **连接服务器**：设置中的版本列表以当前 Mineflayer 内核为准，列出的最高版本是 `26.1`。如果自动检测选错版本，请手动选择列表中服务器也接受的版本。只接受 `26.2` 或 `26.3` 的服务器暂不能直连；允许 `26.1` 客户端的多版本服务器可以尝试选择 `26.1`。
+- **观看画面**：支持 `26.1` 的模型与贴图，包括 `Y < 0` 的地形。部分版本会使用同系列的画面资源，例如 `1.21.11` 使用 `1.21.4` 的模型与贴图，个别新增方块可能无法正确显示。Viewer 不加载服务器下发的自定义资源包。
+- **模组服务器**：如果服务端强制要求安装 Fabric、Fabric API 或其他客户端模组，仅选择匹配版本也无法直接进入。
 
 ## 实时画面与日志
 
@@ -36,16 +42,19 @@ Bot 上线后可按需打开「观看画面」，按 `~` 切换操作模式，�
 
 ## 从源码运行
 
-需要 Windows x64 和 Node.js 22.12 或以上。请在仓库根目录运行以下命令。
+需要 Windows x64、Git 和 Node.js 22 LTS（22.12 或以上的 22.x 版本）。请在仓库根目录运行以下命令。
 
 ```powershell
 npm install
 cd examples/gui-control-panel
+$env:PUPPETEER_SKIP_DOWNLOAD = 'true'
 npm install
 npm run dev
 ```
 
 在 `examples/gui-control-panel` 中运行 `npm test` 执行回归测试，运行 `npm run build` 生成生产构建。`npm run pack:win` 生成 `release/win-unpacked`，并会清理原 `release` 目录。请先备份其中的 `user-data`。
+
+为支持 Minecraft 26.1 的观看画面，GUI 使用包含[上游渲染修复](https://github.com/PrismarineJS/prismarine-viewer/pull/484)的固定 Git 提交。首次安装 GUI 依赖会生成 Viewer 的贴图和浏览器资源，耗时较长。Windows 便携包已包含这些资源。
 
 GUI 使用 Electron、React、TypeScript 和 Vite，当前内置 mineflayer 4.39.0。仓库根目录是内核源码，桌面应用位于 `examples/gui-control-panel`。
 
@@ -55,4 +64,8 @@ GUI 使用 Electron、React、TypeScript 和 Vite，当前内置 mineflayer 4.39
 
 This product includes code from [mineflayer](https://github.com/PrismarineJS/mineflayer),
 originally copyright (c) 2015 Andrew Kelley,
-distributed under the MIT License.
+distributed under the [MIT License](https://github.com/PrismarineJS/mineflayer/blob/4.39.0/LICENSE).
+
+This product includes code from [prismarine-viewer](https://github.com/PrismarineJS/prismarine-viewer),
+originally copyright (c) 2020 PrismarineJS,
+distributed under the [MIT License](https://github.com/PrismarineJS/prismarine-viewer/blob/8a3ce60b40f1ff7a26422a8f8904fbedbe808688/LICENSE).

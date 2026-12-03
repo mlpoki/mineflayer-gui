@@ -756,14 +756,24 @@ export class BotManager {
 
     bot._client?.on?.('success', () => {
       if (this.bot !== bot) return
-      this.connectionStage = '服务器已接受账号，等待配置交换及进入世界'
-      this.log('system', '服务器已接受账号登录，等待配置交换及进入世界。')
+      this.log('system', '服务器已接受账号登录。')
     })
 
     bot._client?.on?.('state', (state: string) => {
-      if (this.bot !== bot || this.spawned || state !== 'configuration') return
-      this.connectionStage = '正在与服务器交换世界及注册表配置'
-      this.log('system', '已进入服务器配置阶段，正在交换世界及注册表配置。')
+      if (this.bot !== bot || this.spawned) return
+      if (state === 'configuration') {
+        this.connectionStage = '正在与服务器交换世界及注册表配置'
+        this.log('system', '已进入服务器配置阶段，正在交换世界及注册表配置。')
+      } else if (state === 'play') {
+        this.connectionStage = '协议已进入游戏阶段，等待服务器发送进世界数据'
+        this.log('system', `${this.connectionStage}。`)
+      }
+    })
+
+    bot._client?.on?.('packet', (_packet: unknown, metadata: { state: string, name: string }) => {
+      if (this.bot !== bot || this.spawned || metadata.state !== 'configuration') return
+      if (metadata.name === 'keep_alive' || metadata.name === 'ping') return
+      this.connectionStage = `正在与服务器交换世界及注册表配置（最近收到 ${metadata.name}）`
     })
 
     bot._client?.on?.('login_plugin_request', (packet: { channel?: string }) => {

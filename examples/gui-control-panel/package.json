@@ -1,6 +1,6 @@
 {
   "name": "mineflayer-gui-control-panel",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "author": "mlpoki",
   "description": "Google-style Electron GUI for controlling a mineflayer bot with OpenAI-compatible chat.",
@@ -78,7 +78,7 @@
     "canvas": "^3.1.0",
     "lucide-react": "^0.468.0",
     "mineflayer": "file:../..",
-    "prismarine-viewer": "^1.33.0",
+    "prismarine-viewer": "git+https://github.com/PrismarineJS/prismarine-viewer.git#8a3ce60b40f1ff7a26422a8f8904fbedbe808688",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
